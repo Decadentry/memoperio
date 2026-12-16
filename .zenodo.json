@@ -1,0 +1,28 @@
+{
+  "title": "memoperio: many-exposure, many-outcome association matrices for periodontal-systemic claims",
+  "description": "Open, tested Python package (MIT) for many-exposure, many-outcome association studies: one survey-weighted, design-based logistic model per exposure-outcome pair with false-discovery-rate control, group summaries, a two-way additive decomposition of the log-odds-ratio matrix (general 'row effects' and 'excess' cell associations) with an exact permutation test of whether a group of exposures (e.g. periodontal measures) is special, an adjustment-set multiverse, and a latent-frailty simulator. Applied to public NHANES 2009-2014 data (6 periodontal and 18 systemic conditions) following the design idea of Chaffee, Bashir, Baumeister and Nascimento (J Dent Res 2026). Independent code; not affiliated with or endorsed by the authors of the source paper. Research and education use only; not a medical device.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Boustani Hezarani, Hossein",
+      "orcid": "0009-0007-8481-0498",
+      "affiliation": "Decadentry"
+    }
+  ],
+  "keywords": ["periodontitis", "epidemiology", "multiple testing", "comorbidity", "NHANES", "survey statistics", "specificity"],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "10.1177/00220345261504706",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.24872777",
+      "relation": "requires",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ]
+}

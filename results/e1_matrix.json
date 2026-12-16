@@ -1,0 +1,826 @@
+{
+ "paper": {
+  "source": "Chaffee BW, Bashir NZ, Baumeister SE, Nascimento GG. J Dent Res 2026, doi:10.1177/00220345261504706 (abstract): PATH Study, prospective, 24 exposures x 23 incident outcomes, 526 models",
+  "pct_positive": 80.228137,
+  "pct_fdr_positive": 10.076046,
+  "pct_p05": 25.855513,
+  "median_or_periodontal": [
+   1.33,
+   1.16,
+   1.54
+  ],
+  "median_or_systemic": [
+   1.32,
+   1.05,
+   1.79
+  ]
+ },
+ "by_adjustment": {
+  "demographic (age, sex, race)": {
+   "models": 414,
+   "estimable": 392,
+   "not_estimable": [
+    {
+     "exposure": "heart_failure",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "coronary_hd",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "coronary_hd",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "weak_kidneys",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "heart_attack",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "stroke",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "stroke",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "coronary_hd",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "stroke",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "weak_kidneys",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "heart_failure",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "coronary_hd",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "heart_attack",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "stroke",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "weak_kidneys",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "weak_kidneys",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    }
+   ],
+   "summary": [
+    {
+     "group": "all",
+     "models": 392,
+     "exposures": 24,
+     "median_or": 1.788628,
+     "q1_or": 1.276097,
+     "q3_or": 2.584651,
+     "pct_positive": 91.836735,
+     "pct_p05": 70.663265,
+     "pct_p05_positive": 69.132653,
+     "pct_p05_inverse": 1.530612,
+     "pct_fdr": 67.346939,
+     "pct_fdr_positive": 65.816327
+    },
+    {
+     "group": "periodontal (self-report)",
+     "models": 72,
+     "exposures": 4,
+     "median_or": 1.290528,
+     "q1_or": 1.116435,
+     "q3_or": 1.693114,
+     "pct_positive": 86.111111,
+     "pct_p05": 47.222222,
+     "pct_p05_positive": 47.222222,
+     "pct_p05_inverse": 0.0,
+     "pct_fdr": 45.833333,
+     "pct_fdr_positive": 45.833333
+    },
+    {
+     "group": "periodontal (clinical exam)",
+     "models": 36,
+     "exposures": 2,
+     "median_or": 1.095042,
+     "q1_or": 0.896498,
+     "q3_or": 1.46419,
+     "pct_positive": 61.111111,
+     "pct_p05": 52.777778,
+     "pct_p05_positive": 36.111111,
+     "pct_p05_inverse": 16.666667,
+     "pct_fdr": 44.444444,
+     "pct_fdr_positive": 27.777778
+    },
+    {
+     "group": "systemic",
+     "models": 284,
+     "exposures": 18,
+     "median_or": 2.111279,
+     "q1_or": 1.4834,
+     "q3_or": 3.022091,
+     "pct_positive": 97.183099,
+     "pct_p05": 78.873239,
+     "pct_p05_positive": 78.873239,
+     "pct_p05_inverse": 0.0,
+     "pct_fdr": 75.704225,
+     "pct_fdr_positive": 75.704225
+    },
+    {
+     "group": "periodontal (all 6)",
+     "models": 108,
+     "exposures": 6,
+     "median_or": 1.213072,
+     "q1_or": 1.049484,
+     "q3_or": 1.582339,
+     "pct_positive": 77.777778,
+     "pct_p05": 49.074074,
+     "pct_p05_positive": 43.518519,
+     "pct_p05_inverse": 5.555556,
+     "pct_fdr": 45.37037,
+     "pct_fdr_positive": 39.814815
+    }
+   ]
+  },
+  "+ SES, smoking, BMI, insurance": {
+   "models": 414,
+   "estimable": 392,
+   "not_estimable": [
+    {
+     "exposure": "heart_failure",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "coronary_hd",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "coronary_hd",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "weak_kidneys",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "heart_attack",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "stroke",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "stroke",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "coronary_hd",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "stroke",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "weak_kidneys",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "heart_failure",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "coronary_hd",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "heart_attack",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "stroke",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "weak_kidneys",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "weak_kidneys",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    }
+   ],
+   "summary": [
+    {
+     "group": "all",
+     "models": 392,
+     "exposures": 24,
+     "median_or": 1.512656,
+     "q1_or": 1.210677,
+     "q3_or": 2.144143,
+     "pct_positive": 89.540816,
+     "pct_p05": 58.418367,
+     "pct_p05_positive": 56.377551,
+     "pct_p05_inverse": 2.040816,
+     "pct_fdr": 52.295918,
+     "pct_fdr_positive": 51.020408
+    },
+    {
+     "group": "periodontal (self-report)",
+     "models": 72,
+     "exposures": 4,
+     "median_or": 1.214141,
+     "q1_or": 1.071134,
+     "q3_or": 1.430745,
+     "pct_positive": 81.944444,
+     "pct_p05": 31.944444,
+     "pct_p05_positive": 31.944444,
+     "pct_p05_inverse": 0.0,
+     "pct_fdr": 29.166667,
+     "pct_fdr_positive": 29.166667
+    },
+    {
+     "group": "periodontal (clinical exam)",
+     "models": 36,
+     "exposures": 2,
+     "median_or": 0.969458,
+     "q1_or": 0.762861,
+     "q3_or": 1.255055,
+     "pct_positive": 44.444444,
+     "pct_p05": 27.777778,
+     "pct_p05_positive": 5.555556,
+     "pct_p05_inverse": 22.222222,
+     "pct_fdr": 19.444444,
+     "pct_fdr_positive": 5.555556
+    },
+    {
+     "group": "systemic",
+     "models": 284,
+     "exposures": 18,
+     "median_or": 1.762398,
+     "q1_or": 1.349749,
+     "q3_or": 2.363849,
+     "pct_positive": 97.183099,
+     "pct_p05": 69.014085,
+     "pct_p05_positive": 69.014085,
+     "pct_p05_inverse": 0.0,
+     "pct_fdr": 62.323944,
+     "pct_fdr_positive": 62.323944
+    },
+    {
+     "group": "periodontal (all 6)",
+     "models": 108,
+     "exposures": 6,
+     "median_or": 1.145564,
+     "q1_or": 0.970139,
+     "q3_or": 1.343281,
+     "pct_positive": 69.444444,
+     "pct_p05": 30.555556,
+     "pct_p05_positive": 23.148148,
+     "pct_p05_inverse": 7.407407,
+     "pct_fdr": 25.925926,
+     "pct_fdr_positive": 21.296296
+    }
+   ]
+  },
+  "full (+ self-rated health)": {
+   "models": 414,
+   "estimable": 392,
+   "not_estimable": [
+    {
+     "exposure": "heart_failure",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "coronary_hd",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "coronary_hd",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "angina",
+     "outcome": "weak_kidneys",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "heart_attack",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "stroke",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "stroke",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "coronary_hd",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "stroke",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "liver",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "emphysema",
+     "outcome": "weak_kidneys",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "heart_failure",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "coronary_hd",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "heart_attack",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "stroke",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "liver",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "weak_kidneys",
+     "outcome": "angina",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    },
+    {
+     "exposure": "weak_kidneys",
+     "outcome": "emphysema",
+     "note": "fewer than 20 exposed cases or unexposed people"
+    }
+   ],
+   "summary": [
+    {
+     "group": "all",
+     "models": 392,
+     "exposures": 24,
+     "median_or": 1.325245,
+     "q1_or": 1.09506,
+     "q3_or": 1.840902,
+     "pct_positive": 85.204082,
+     "pct_p05": 44.132653,
+     "pct_p05_positive": 42.091837,
+     "pct_p05_inverse": 2.040816,
+     "pct_fdr": 39.540816,
+     "pct_fdr_positive": 37.755102
+    },
+    {
+     "group": "periodontal (self-report)",
+     "models": 72,
+     "exposures": 4,
+     "median_or": 1.160426,
+     "q1_or": 1.064684,
+     "q3_or": 1.329017,
+     "pct_positive": 81.944444,
+     "pct_p05": 27.777778,
+     "pct_p05_positive": 27.777778,
+     "pct_p05_inverse": 0.0,
+     "pct_fdr": 22.222222,
+     "pct_fdr_positive": 22.222222
+    },
+    {
+     "group": "periodontal (clinical exam)",
+     "models": 36,
+     "exposures": 2,
+     "median_or": 0.950546,
+     "q1_or": 0.746503,
+     "q3_or": 1.24194,
+     "pct_positive": 41.666667,
+     "pct_p05": 27.777778,
+     "pct_p05_positive": 5.555556,
+     "pct_p05_inverse": 22.222222,
+     "pct_fdr": 25.0,
+     "pct_fdr_positive": 5.555556
+    },
+    {
+     "group": "systemic",
+     "models": 284,
+     "exposures": 18,
+     "median_or": 1.501447,
+     "q1_or": 1.199386,
+     "q3_or": 2.034495,
+     "pct_positive": 91.549296,
+     "pct_p05": 50.352113,
+     "pct_p05_positive": 50.352113,
+     "pct_p05_inverse": 0.0,
+     "pct_fdr": 45.774648,
+     "pct_fdr_positive": 45.774648
+    },
+    {
+     "group": "periodontal (all 6)",
+     "models": 108,
+     "exposures": 6,
+     "median_or": 1.10181,
+     "q1_or": 0.933838,
+     "q3_or": 1.295557,
+     "pct_positive": 68.518519,
+     "pct_p05": 27.777778,
+     "pct_p05_positive": 20.37037,
+     "pct_p05_inverse": 7.407407,
+     "pct_fdr": 23.148148,
+     "pct_fdr_positive": 16.666667
+    }
+   ]
+  }
+ },
+ "sensitivity_without_within_cluster_pairs": [
+  {
+   "group": "all",
+   "models": 308,
+   "exposures": 24,
+   "median_or": 1.258053,
+   "q1_or": 1.057647,
+   "q3_or": 1.582201,
+   "pct_positive": 81.493506,
+   "pct_p05": 36.688312,
+   "pct_p05_positive": 34.090909,
+   "pct_p05_inverse": 2.597403,
+   "pct_fdr": 31.493506,
+   "pct_fdr_positive": 29.220779
+  },
+  {
+   "group": "periodontal (self-report)",
+   "models": 72,
+   "exposures": 4,
+   "median_or": 1.160426,
+   "q1_or": 1.064684,
+   "q3_or": 1.329017,
+   "pct_positive": 81.944444,
+   "pct_p05": 27.777778,
+   "pct_p05_positive": 27.777778,
+   "pct_p05_inverse": 0.0,
+   "pct_fdr": 22.222222,
+   "pct_fdr_positive": 22.222222
+  },
+  {
+   "group": "periodontal (clinical exam)",
+   "models": 36,
+   "exposures": 2,
+   "median_or": 0.950546,
+   "q1_or": 0.746503,
+   "q3_or": 1.24194,
+   "pct_positive": 41.666667,
+   "pct_p05": 27.777778,
+   "pct_p05_positive": 5.555556,
+   "pct_p05_inverse": 22.222222,
+   "pct_fdr": 25.0,
+   "pct_fdr_positive": 5.555556
+  },
+  {
+   "group": "systemic",
+   "models": 200,
+   "exposures": 18,
+   "median_or": 1.376495,
+   "q1_or": 1.143832,
+   "q3_or": 1.767665,
+   "pct_positive": 88.5,
+   "pct_p05": 41.5,
+   "pct_p05_positive": 41.5,
+   "pct_p05_inverse": 0.0,
+   "pct_fdr": 36.0,
+   "pct_fdr_positive": 36.0
+  },
+  {
+   "group": "periodontal (all 6)",
+   "models": 108,
+   "exposures": 6,
+   "median_or": 1.10181,
+   "q1_or": 0.933838,
+   "q3_or": 1.295557,
+   "pct_positive": 68.518519,
+   "pct_p05": 27.777778,
+   "pct_p05_positive": 20.37037,
+   "pct_p05_inverse": 7.407407,
+   "pct_fdr": 23.148148,
+   "pct_fdr_positive": 16.666667
+  }
+ ],
+ "n_within_cluster_pairs": 84,
+ "covariates_full": [
+  "age_c",
+  "age_c2",
+  "male",
+  "race_mexican",
+  "race_other_hispanic",
+  "race_black",
+  "race_other",
+  "edu_lt_hs",
+  "edu_hs",
+  "pir",
+  "pir_missing",
+  "bmi",
+  "bmi_missing",
+  "smoke_former",
+  "smoke_current",
+  "uninsured",
+  "srh_vgood",
+  "srh_good",
+  "srh_fair",
+  "srh_poor"
+ ],
+ "broad_sample_self_report_full": {
+  "n_people": 14556,
+  "models": 378,
+  "estimable": 378,
+  "summary": [
+   {
+    "group": "all",
+    "models": 378,
+    "exposures": 22,
+    "median_or": 1.345524,
+    "q1_or": 1.141999,
+    "q3_or": 1.721781,
+    "pct_positive": 89.417989,
+    "pct_p05": 53.703704,
+    "pct_p05_positive": 53.174603,
+    "pct_p05_inverse": 0.529101,
+    "pct_fdr": 45.502646,
+    "pct_fdr_positive": 45.238095
+   },
+   {
+    "group": "periodontal (self-report)",
+    "models": 72,
+    "exposures": 4,
+    "median_or": 1.148704,
+    "q1_or": 1.009707,
+    "q3_or": 1.281619,
+    "pct_positive": 77.777778,
+    "pct_p05": 30.555556,
+    "pct_p05_positive": 27.777778,
+    "pct_p05_inverse": 2.777778,
+    "pct_fdr": 20.833333,
+    "pct_fdr_positive": 19.444444
+   },
+   {
+    "group": "systemic",
+    "models": 306,
+    "exposures": 18,
+    "median_or": 1.443933,
+    "q1_or": 1.201116,
+    "q3_or": 1.882376,
+    "pct_positive": 92.156863,
+    "pct_p05": 59.150327,
+    "pct_p05_positive": 59.150327,
+    "pct_p05_inverse": 0.0,
+    "pct_fdr": 51.30719,
+    "pct_fdr_positive": 51.30719
+   }
+  ],
+  "perio_self_report_permutation": {
+   "difference": -0.327095,
+   "p": 0.004785,
+   "method": "exact",
+   "n_exposures": 22,
+   "n_members": 4,
+   "null_draws_at_or_above_observed": 7312,
+   "n_null_draws": 7315
+  }
+ },
+ "broad_sample_self_report_no self-rated health": {
+  "n_people": 14556,
+  "models": 378,
+  "estimable": 378,
+  "summary": [
+   {
+    "group": "all",
+    "models": 378,
+    "exposures": 22,
+    "median_or": 1.596278,
+    "q1_or": 1.277828,
+    "q3_or": 2.191029,
+    "pct_positive": 94.179894,
+    "pct_p05": 74.338624,
+    "pct_p05_positive": 73.809524,
+    "pct_p05_inverse": 0.529101,
+    "pct_fdr": 70.634921,
+    "pct_fdr_positive": 70.10582
+   },
+   {
+    "group": "periodontal (self-report)",
+    "models": 72,
+    "exposures": 4,
+    "median_or": 1.196403,
+    "q1_or": 1.042456,
+    "q3_or": 1.381084,
+    "pct_positive": 80.555556,
+    "pct_p05": 47.222222,
+    "pct_p05_positive": 44.444444,
+    "pct_p05_inverse": 2.777778,
+    "pct_fdr": 43.055556,
+    "pct_fdr_positive": 40.277778
+   },
+   {
+    "group": "systemic",
+    "models": 306,
+    "exposures": 18,
+    "median_or": 1.773335,
+    "q1_or": 1.378789,
+    "q3_or": 2.408745,
+    "pct_positive": 97.385621,
+    "pct_p05": 80.718954,
+    "pct_p05_positive": 80.718954,
+    "pct_p05_inverse": 0.0,
+    "pct_fdr": 77.124183,
+    "pct_fdr_positive": 77.124183
+   }
+  ],
+  "perio_self_report_permutation": {
+   "difference": -0.447179,
+   "p": 0.00164,
+   "method": "exact",
+   "n_exposures": 22,
+   "n_members": 4,
+   "null_draws_at_or_above_observed": 7312,
+   "n_null_draws": 7315
+  }
+ },
+ "no_cluster_permutation": {
+  "perio_all": {
+   "difference": -0.258554,
+   "p": 0.000386,
+   "method": "exact",
+   "n_exposures": 24,
+   "n_members": 6,
+   "null_draws_at_or_above_observed": 134553,
+   "n_null_draws": 134596
+  },
+  "perio_self_report": {
+   "difference": -0.113562,
+   "p": 0.253153,
+   "method": "exact",
+   "n_exposures": 24,
+   "n_members": 4,
+   "null_draws_at_or_above_observed": 9216,
+   "n_null_draws": 10626
+  },
+  "perio_clinical": {
+   "difference": -0.428156,
+   "p": 0.003623,
+   "method": "exact",
+   "n_exposures": 24,
+   "n_members": 2,
+   "null_draws_at_or_above_observed": 276,
+   "n_null_draws": 276
+  },
+  "pct_cells_abs_excess_z_gt_1.96": 14.61039
+ },
+ "n_mirror_pair_cells": 306
+}

@@ -1,0 +1,157 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parskip}{3pt}
+\title{\textbf{memoperio}: many-exposure, many-outcome association matrices for checking whether periodontal--systemic associations are specific\\[4pt]\large Technical note, version 1.0.0}
+\author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{16 December 2026}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+\noindent Chaffee et al.\ fitted 526 survey-weighted models between 24 exposures and 23 incident outcomes in a US
+cohort and found that most diseases predict most others, with periodontal exposures behaving like non-periodontal
+ones~\cite{chaffee2026}. We release \texttt{memoperio}, an independent, tested, MIT-licensed Python package for such
+many-exposure, many-outcome (MEMO) studies: one design-based logistic model per pair with false-discovery-rate
+control, a two-way additive decomposition of the log-odds-ratio matrix into general ``row'' effects and cell
+``excess'' associations, a permutation comparison of exposure groups (exact when feasible), an adjustment-set multiverse and a
+latent-frailty simulator. On NHANES 2009--2014 (dentate adults 30+, $n=10{,}621$; 6 periodontal and 18 systemic
+conditions; 392 estimable models) 85.2\% of fully adjusted odds ratios (ORs) were above 1 and 37.8\% were positive
+at FDR 5\%. Periodontal exposures were weaker general correlates than systemic conditions (median OR 1.16 for
+self-reported items and 0.95 for clinical CDC/AAP periodontitis vs 1.50), mainly because of the clinical rows, which may reflect selection of dentate, exam-eligible adults. After removing
+the general pattern, the periodontal cell with the largest excess $z$ was CDC/AAP moderate-or-severe periodontitis
+with diabetes (OR 1.32, 95\% CI 1.14--1.54; excess OR 1.32). In simulated populations without any causal link, a
+shared frailty made a median 49\% (loading 0.4) to 100\% (loading 0.8) of null cells FDR-significant. All analyses are cross-sectional and descriptive. Research and education use only.
+\end{abstract}
+
+\section{Background}
+Observational studies link periodontitis with diabetes, cardiovascular disease and many other conditions, usually
+one exposure and one outcome at a time. Two methodological points make such single associations hard to read.
+First, adjusted estimates depend on the covariate set; a multiverse of 393,216 specifications showed wide ranges for
+periodontitis with cardiovascular disease and cognition~\cite{bashir2026}, echoing the ``vibration of effects''
+idea~\cite{patel2015}. Second, many diseases share causes, health-care contact and reporting, so a positive
+association may be one part of a general disease--disease pattern. Chaffee et al.~\cite{chaffee2026} tested the
+second point directly: in the PATH Study, 80\% of 526 adjusted ORs were above 1, 10\% were positive after FDR
+control~\cite{bh1995}, and the median OR was 1.33 for periodontal and 1.32 for systemic exposures. Exposome-wide
+association studies use a similar all-pairs logic~\cite{patel2010}. We turn the MEMO design into a reusable tool,
+add a formal specificity read-out, and apply it to a second, public data set.
+
+\section{Software}
+\texttt{association\_matrix} fits $\mathrm{logit}\,P(Y_j=1)=\alpha+\beta_{ij}X_i+\gamma^\top Z$ for every pair,
+with survey weights and a linearisation (sandwich) variance that sums scores within primary sampling units (PSUs)
+and centres them within strata; CIs use $t$ with PSUs minus strata degrees of freedom. Sparse cells ($<20$ exposed
+cases) and separating indicator covariates are handled explicitly, and Benjamini--Hochberg $q$ values are added.
+\texttt{additive\_effects} fits $\log\mathrm{OR}_{ij}=\mu+a_i+b_j+e_{ij}$ by inverse-variance weighted alternating
+least squares with sum-to-zero effects: $a_i$ is how strongly exposure $i$ is associated with conditions in general,
+and $e_{ij}$ is the cell's \emph{excess} log OR, with an approximate $z=e_{ij}/\mathrm{SE}_{ij}$ where
+$\mathrm{SE}_{ij}$ is the design-based standard error of the cell's log OR (the uncertainty of the fitted
+background and the correlation between cells are ignored). Because $\mu$ is an unweighted average over rows and
+columns, the ``typical OR'' $e^{\mu}$ need not equal the median cell OR.
+\texttt{group\_permutation} compares the mean row effect of a group with the rest over all re-assignments of group
+labels (exact when feasible). \texttt{multiverse} refits a pair over every subset of optional covariate blocks on a
+common sample. \texttt{simulate} draws conditions from a shared $N(0,1)$ frailty with loading $\lambda$, age and
+sex, with no causal links, optionally with one planted edge and a noisy frailty proxy. A command-line interface
+runs the matrix and specificity steps on any CSV. Point estimates, robust and cluster sandwich variances and BH $q$ values were checked against
+\texttt{statsmodels} (no comparison with R \texttt{survey} yet); 24 unit tests run in continuous integration on Python 3.10--3.12.
+
+\section{Data and methods}
+NHANES 2009--2014 public files (CDC/NCHS, public domain) are downloaded by script. The analysis file is the
+full-mouth periodontal-exam population aged 30+ used for ACES~\cite{tay2025} via \texttt{acesperio}~\cite{acesperio},
+restricted to dentate people with a CDC/AAP category~\cite{eke2012} ($n=10{,}621$; weights MEC/3). Periodontal
+exposures: four self-report items (think you might have gum disease; told you lost bone around your teeth; teeth
+became loose on their own; ever had gum treatment) and CDC/AAP moderate-or-severe and severe periodontitis.
+Systemic conditions (exposures and outcomes): 17 self-reported diagnoses (hypertension, high cholesterol, heart
+failure, coronary heart disease, angina, heart attack, stroke, emphysema, chronic bronchitis, asthma, arthritis, gout,
+thyroid and liver disease, cancer, diabetes, weak kidneys) and depression (PHQ-9 $\ge10$~\cite{kroenke2001}).
+Full adjustment: age and age$^2$, sex, race/ethnicity, education, income-to-poverty ratio and BMI (median-imputed
+with missing indicators), smoking, insurance and self-rated health; two smaller sets form an adjustment ladder.
+Organ clusters for a sensitivity analysis: cardiometabolic (hypertension, high cholesterol, heart failure, coronary
+heart disease, angina, heart attack, stroke, diabetes), respiratory (emphysema, chronic bronchitis, asthma),
+musculoskeletal (arthritis, gout) and other; the 84 pairs within the first three clusters are dropped in that
+analysis. Experiments (result files \texttt{e0}--\texttt{e3}, \texttt{e5}): selection, matrix (414 pairs),
+specificity, multiverse (7 optional blocks, 128 models per pair, 4 cardiometabolic outcomes) and simulation
+($n=10{,}000$, 20 conditions, 20 replicates for the planted edge, so run percentages have a Monte Carlo SE of up
+to about 11 points).
+
+\section{Results}
+\textbf{Matrix.} Of 414 pairs, 392 were estimable; the 22 others had fewer than 20 exposed cases (pairs among
+liver disease, emphysema, angina, kidney disease and other rare cardiac conditions). Table~\ref{tab:main} gives the group summaries. The median OR
+fell from 1.79 (age, sex, race) to 1.51 (+ SES, smoking, BMI, insurance) to 1.33 (+ self-rated health), and the
+FDR-positive share from 65.8\% to 51.0\% to 37.8\%. Without the 84 within-organ-cluster pairs the overall median
+was 1.26 (29.2\% FDR-positive); the periodontal rows are unaffected. Figure~\ref{fig:strip} shows every cell.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrcccc}\toprule
+Exposures (full adjustment) & models & median OR (Q1--Q3) & OR$>1$ & $p<0.05$ (+/$-$) & FDR+ \\\midrule
+All & 392 & 1.33 (1.10--1.84) & 85.2\% & 42.1 / 2.0\% & 37.8\% \\
+Periodontal, self-report (4) & 72 & 1.16 (1.06--1.33) & 81.9\% & 27.8 / 0\% & 22.2\% \\
+Periodontal, clinical (2) & 36 & 0.95 (0.75--1.24) & 41.7\% & 5.6 / 22.2\% & 5.6\% \\
+Systemic (18) & 284 & 1.50 (1.20--2.03) & 91.5\% & 50.4 / 0\% & 45.8\% \\\midrule
+\emph{PATH (Chaffee et al.), all 24} & \emph{526} & \emph{perio 1.33; systemic 1.32} & \emph{80\%} & \emph{25.5 / 0.4\%} & \emph{10\%} \\\bottomrule
+\end{tabular}
+\caption{NHANES 2009--2014 MEMO summary (cross-sectional, prevalent conditions) and the published PATH figures (prospective, incident outcomes).}\label{tab:main}
+\end{table}
+
+\textbf{Specificity.} The typical OR in the additive model was 1.58. The mean row effect of the six periodontal
+exposures was 0.43 log-OR units below the other exposures (exact permutation $p<0.001$ over 134,596 subsets); for
+clinical rows $-0.57$ ($p=0.004$), for self-report rows $-0.27$ ($p=0.077$; $-0.11$, $p=0.25$ without
+within-cluster pairs). For the same outcome, periodontal ORs ranked at a median 28th percentile among the 24
+exposures (100 = largest OR). The largest positive periodontal excesses were CDC/AAP moderate-or-severe periodontitis with diabetes
+(excess OR 1.32, $z=3.7$) and loose teeth with depression (1.47, $z=3.3$); 25.8\% of all cells had $|z|>1.96$, so
+excess $z$ is a ranking rather than a test.
+
+\textbf{Selection.} Of 14,556 examined adults aged 30+, 3,935 were not in the analysis file (2,863 without a usable
+periodontal exam, 1,050 edentulous, 22 unclassifiable); they were older (59.3 vs 50.8 years) and had more heart
+failure (7.5\% vs 1.8\%), diabetes (17.8\% vs 9.6\%) and arthritis (43.5\% vs 25.8\%). Clinical severe
+periodontitis was inversely associated with arthritis (OR 0.61, 0.49--0.76), high cholesterol (0.63), asthma (0.56)
+and depression (0.65), already under demographic adjustment. In all 14,556 adults the self-report periodontal items
+remained weaker than systemic exposures (median OR 1.15 vs 1.44; row difference $-0.33$, $p=0.005$).
+
+\textbf{Multiverse.} Self-rated health shifted log ORs most (median $-0.15$; other blocks within $\pm0.03$). The
+median share of the 128 specifications with $p<0.05$ was 100\% for systemic, 3\% for self-reported and 6\% for
+clinical periodontal pairs; gum disease with coronary heart disease (OR 1.55--1.98) and with diabetes (1.27--1.72)
+and CDC/AAP moderate-or-severe periodontitis with diabetes (1.21--1.74) were significant in every specification.
+
+\textbf{Simulation.} With no causal links, loading 0.4 gave a median OR of 1.17 with 94\% of ORs above 1 and 52\%
+FDR-positive; loading 0.8 gave 1.67, 100\% and 99\%. Adjusting for a proxy correlated 0.6 with the frailty reduced
+the FDR-positive share to 8\% at loading 0.4 but only to 96\% at 0.8. A planted edge (true OR 1.3) was
+FDR-significant in 85/100/90\% of runs (loading 0.4 / 0.8 / heterogeneous 0.2--1.4) while a median 49/100/82\% of
+null cells also were; its excess $z$ exceeded 1.96 in 50/35/40\% of runs versus 3.6/2.5/9.8\% of null cells.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.72\linewidth]{../figures/matrix_strip.png}
+\caption{Fully adjusted OR of each exposure (rows) for each systemic outcome; blue = self-reported periodontal,
+green = clinical periodontal, grey = systemic exposures; filled = FDR $q<0.05$; bar = median; dashed line = OR 1.}\label{fig:strip}
+\end{figure}
+
+\section{Relation to the source paper and limitations}
+The tool follows the MEMO design of Chaffee et al.\ but is independent code and does not use the PATH data.
+The NHANES result is consistent with their main pattern (most conditions are positively associated with most
+others) and differs in two ways: associations are larger and more often significant, and periodontal exposures are
+weaker than systemic ones. Plausible contributors are the cross-sectional design with prevalent conditions,
+different exposure items (no gum-bleeding item; a ``think you might have'' gum disease item; examiner-measured
+exposures), a dentate, exam-eligible sample, and different covariates (no alcohol, physical activity, cannabis,
+e-cigarette or other tobacco terms). Further limitations: self-reported diagnoses; the clinical rows could not be checked outside the
+dentate sample (they are undefined for edentulous people); MEC weights not re-weighted for
+selection; complete-case analysis per model; the permutation test treats estimated row effects as fixed and
+exchangeable (the clinical rows are nested); the additive model ignores correlation between cells; the simulation
+has a single latent factor. Nothing here is causal, and the tool is for research and education only.
+
+\section*{Availability}
+Code, tests, results files and this note: \url{https://github.com/Decadentry/memoperio} (MIT licence); software
+DOI \href{https://doi.org/10.5281/zenodo.XXXXXXX}{10.5281/zenodo.XXXXXXX}. Reproduce with
+\texttt{python scripts/download\_nhanes.py \&\& python experiments/run\_nhanes.py} (about 7 minutes on 2 CPU cores).
+
+\begin{thebibliography}{99}\small
+\bibitem{chaffee2026} Chaffee BW, Bashir NZ, Baumeister SE, Nascimento GG. Periodontal disease associations in a many-exposure, many-outcome study. \emph{J Dent Res} 2026 (online ahead of print). doi:10.1177/00220345261504706
+\bibitem{bashir2026} Bashir NZ, Woolf BAR, Burgess S, Bernab\'e E. Periodontitis and systemic disease: the impact of covariate selection. \emph{J Dent Res} 2026;105(1):59--66. doi:10.1177/00220345251356469
+\bibitem{patel2015} Patel CJ, Burford B, Ioannidis JPA. Assessment of vibration of effects due to model specification can demonstrate the instability of observational associations. \emph{J Clin Epidemiol} 2015;68(9):1046--1058. doi:10.1016/j.jclinepi.2015.05.029
+\bibitem{patel2010} Patel CJ, Bhattacharya J, Butte AJ. An environment-wide association study (EWAS) on type 2 diabetes mellitus. \emph{PLoS One} 2010;5(5):e10746. doi:10.1371/journal.pone.0010746
+\bibitem{bh1995} Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. \emph{J R Stat Soc B} 1995;57(1):289--300. doi:10.1111/j.2517-6161.1995.tb02031.x
+\bibitem{eke2012} Eke PI, Page RC, Wei L, Thornton-Evans G, Genco RJ. Update of the case definitions for population-based surveillance of periodontitis. \emph{J Periodontol} 2012;83(12):1449--1454. doi:10.1902/jop.2012.110664
+\bibitem{tay2025} Tay JRH, Holtfreter B, Baumeister SE, Peres MA, Nascimento GG. Application of the 2018 periodontal status classification to epidemiological survey data (ACES) framework to estimate the periodontitis prevalence in the United States. \emph{J Clin Periodontol} 2025;52(7):1032--1043. doi:10.1111/jcpe.14132
+\bibitem{kroenke2001} Kroenke K, Spitzer RL, Williams JBW. The PHQ-9: validity of a brief depression severity measure. \emph{J Gen Intern Med} 2001;16(9):606--613. doi:10.1046/j.1525-1497.2001.016009606.x
+\bibitem{acesperio} Boustani Hezarani H. acesperio: open Python implementation of the ACES framework (v1.0.0). Zenodo; 2026. doi:10.5281/zenodo.24872777
+\end{thebibliography}
+\end{document}
