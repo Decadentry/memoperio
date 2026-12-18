@@ -1,7 +1,7 @@
 # memoperio
 
 [![tests](https://github.com/Decadentry/memoperio/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/memoperio/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25395144.svg)](https://doi.org/10.5281/zenodo.25395144)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10-3.12](https://img.shields.io/badge/python-3.10--3.12-blue)
 
@@ -164,10 +164,10 @@ between cells and its excess z is approximate; the permutation test ignores the 
 the simulation uses one latent factor and logistic links. Nothing here is causal.
 
 ## How to cite
-Please cite the software (DOI above) and the source paper:
+Please cite the software (version DOI [10.5281/zenodo.25395144](https://doi.org/10.5281/zenodo.25395144); all versions [10.5281/zenodo.25395143](https://doi.org/10.5281/zenodo.25395143)) and the source paper:
 Chaffee BW, Bashir NZ, Baumeister SE, Nascimento GG. Periodontal Disease Associations in a Many-Exposure,
 Many-Outcome Study. J Dent Res. 2026. doi:10.1177/00220345261504706.
-A short technical note is in `docs/technical_note.pdf`.
+A short technical note is in `docs/technical_note.pdf` and on Zenodo: [10.5281/zenodo.25395186](https://doi.org/10.5281/zenodo.25395186).
 
 ## Acknowledgements
 Design idea from Chaffee et al. (2026). NHANES data: National Center for Health Statistics, CDC (public domain).
