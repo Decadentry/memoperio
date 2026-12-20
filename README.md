@@ -1,7 +1,7 @@
 # memoperio
 
 [![tests](https://github.com/Decadentry/memoperio/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/memoperio/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25395144.svg)](https://doi.org/10.5281/zenodo.25395144)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460137.svg)](https://doi.org/10.5281/zenodo.25460137)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10-3.12](https://img.shields.io/badge/python-3.10--3.12-blue)
 
@@ -166,10 +166,10 @@ the simulation uses one latent factor and logistic links. Nothing here is causal
 **Formal tests of periodontal rows against the background.** The source study reported its many-exposure comparisons descriptively and did not formally test periodontal rows against the other rows. The specificity analysis here (row effects, exact permutation test, excess-OR cells) is such a formal test, so two caveats apply when reading it: (a) several conditions are closely related (for example heart attack and stroke, or the four clinical periodontal exposures), so rows and cells are not independent, and (b) self-reported conditions are measured imprecisely, which can blur or shift row effects. Read the permutation p-values and excess-OR cells as descriptive checks under these caveats, not as confirmatory evidence.
 
 ## How to cite
-Please cite the software (version DOI [10.5281/zenodo.25395144](https://doi.org/10.5281/zenodo.25395144); all versions [10.5281/zenodo.25395143](https://doi.org/10.5281/zenodo.25395143)) and the source paper:
+Please cite the software (version 1.0.1 DOI [10.5281/zenodo.25460137](https://doi.org/10.5281/zenodo.25460137); all versions [10.5281/zenodo.25395143](https://doi.org/10.5281/zenodo.25395143)) and the source paper:
 Chaffee BW, Bashir NZ, Baumeister SE, Nascimento GG. Periodontal Disease Associations in a Many-Exposure,
 Many-Outcome Study. J Dent Res. 2026. doi:10.1177/00220345261504706.
-A short technical note is in `docs/technical_note.pdf` and on Zenodo: [10.5281/zenodo.25395186](https://doi.org/10.5281/zenodo.25395186).
+A short technical note is in `docs/technical_note.pdf` and on Zenodo (v1.0.1): [10.5281/zenodo.25460153](https://doi.org/10.5281/zenodo.25460153).
 
 ## Acknowledgements
 Design idea from Chaffee et al. (2026). NHANES data: National Center for Health Statistics, CDC (public domain).

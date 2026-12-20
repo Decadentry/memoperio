@@ -4,11 +4,11 @@ title: "memoperio: many-exposure, many-outcome association matrices for periodon
 version: 1.0.1
 date-released: 2026-12-20
 license: MIT
-doi: "10.5281/zenodo.25395144"
+doi: "10.5281/zenodo.25460137"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25395144"
-    description: "Version 1.0.0"
+    value: "10.5281/zenodo.25460137"
+    description: "Version 1.0.1"
   - type: doi
     value: "10.5281/zenodo.25395143"
     description: "All versions (concept DOI)"
