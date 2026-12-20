@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "memoperio"
-version = "1.0.0"
+version = "1.0.1"
 description = "Many-exposure, many-outcome association matrices to check whether periodontal-systemic associations are specific, with an NHANES 2009-2014 analysis"
 readme = "README.md"
 license = {text = "MIT"}

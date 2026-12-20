@@ -163,6 +163,8 @@ exam-eligible sample with MEC weights (not re-weighted for selection); complete-
 between cells and its excess z is approximate; the permutation test ignores the sampling error of the row effects;
 the simulation uses one latent factor and logistic links. Nothing here is causal.
 
+**Formal tests of periodontal rows against the background.** The source study reported its many-exposure comparisons descriptively and did not formally test periodontal rows against the other rows. The specificity analysis here (row effects, exact permutation test, excess-OR cells) is such a formal test, so two caveats apply when reading it: (a) several conditions are closely related (for example heart attack and stroke, or the four clinical periodontal exposures), so rows and cells are not independent, and (b) self-reported conditions are measured imprecisely, which can blur or shift row effects. Read the permutation p-values and excess-OR cells as descriptive checks under these caveats, not as confirmatory evidence.
+
 ## How to cite
 Please cite the software (version DOI [10.5281/zenodo.25395144](https://doi.org/10.5281/zenodo.25395144); all versions [10.5281/zenodo.25395143](https://doi.org/10.5281/zenodo.25395143)) and the source paper:
 Chaffee BW, Bashir NZ, Baumeister SE, Nascimento GG. Periodontal Disease Associations in a Many-Exposure,

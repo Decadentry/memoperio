@@ -138,6 +138,8 @@ selection; complete-case analysis per model; the permutation test treats estimat
 exchangeable (the clinical rows are nested); the additive model ignores correlation between cells; the simulation
 has a single latent factor. Nothing here is causal, and the tool is for research and education only.
 
+\paragraph{Formal tests of periodontal rows.} Chaffee et al.~\cite{chaffee2026} reported their many-exposure comparisons descriptively and did not formally test periodontal rows against the background. The specificity analysis in this note (row effects, exact permutation test, excess-OR cells) is such a formal test, and two caveats apply: several conditions are closely related (for example heart attack and stroke, or the nested clinical periodontal exposures), so rows and cells are not independent; and self-reported conditions are measured imprecisely, which can blur or shift row effects. The permutation $p$-values and excess-OR cells should therefore be read as descriptive checks under these caveats, not as confirmatory evidence.
+
 \section*{Availability}
 Code, tests, results files and this note: \url{https://github.com/Decadentry/memoperio} (MIT licence); software
 DOI \href{https://doi.org/10.5281/zenodo.25395144}{10.5281/zenodo.25395144}. Reproduce with
